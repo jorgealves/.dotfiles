@@ -5,6 +5,7 @@
   "editor.fontFamily": "JetBrainsMono Nerd Font Mono",
   "editor.suggestFontSize": 12,
   "workbench.iconTheme": "vscode-icons",
+  "workbench.colorTheme": "Kanagawa",
   "vim.autoindent": true,
   "vim.smartRelativeLine": true,
   "redhat.telemetry.enabled": false,
@@ -86,4 +87,16 @@
   "window.title": "${rootName}${separator}${profileName}",
   "window.density.layout": "compact",
   "chat.viewSessions.orientation": "stacked",
+  "workbench.preferredDarkColorTheme": "Kanagawa",
+  "chat.agent.sandbox.enabled": "on",
+  "chat.agent.sandbox.mcpServers": false,
+  "chat.checkpoints.showFileChanges": true,
+  "chat.agent.sandbox.fileSystem.userConfiguredPaths": {
+    "readwritePaths": ["/private/tmp"],
+    "readonlyPaths": [
+      "/Users/jorge.alves/.local/share/mise/installs/python/3.10.22/lib/python3.10/encodings",
+    ],
+  },
+  "chat.agentsWindowBanner.enabled": false,
+  "githubPullRequests.pullBranch": "never",
 }

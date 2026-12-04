@@ -68,6 +68,7 @@ adopt = true
 
 # Terminal multiplexer
 "brew:tmux" = "latest"
+"brew:herdr" = "latest"
 
 # Kubernetes
 "brew:kubernetes-cli" = "latest"
@@ -104,7 +105,7 @@ adopt = true
 
 # Productivity tools
 "brew-cask:obsidian" = "latest"
-"brew-cask:opal-app" = "latest"
+# "brew-cask:opal-app" = "latest"
 # "brew-cask:meetily" = "latest"
 
 # Communication tools
@@ -150,8 +151,7 @@ adopt = true
 "~/.gitconfig*" = { source = "~/projects/.dotfiles/config/.gitconfig*", mode = "symlink" }
 "~/.zshenv" = { source = "~/projects/.dotfiles/config/zsh/.zshenv", mode = "symlink" }
 "~/.config/zsh" = { source = "~/projects/.dotfiles/config/zsh", mode = "symlink" }
-"~/Library/Application Support/Code/User/settings.json" = { source = "~/projects/.dotfiles/vscode/settings.json", mode = "symlink" }
-"~/Library/Application Support/Code/User/extensions.json" = { source = "~/projects/.dotfiles/vscode/extensions.json", mode = "symlink" }
+"~/Library/Application Support/Code/User/settings.json" = { source = "~/projects/.dotfiles/config/vscode/settings.json", mode = "symlink" }
 "~/.config/opencode" = { source = "~/projects/.dotfiles/config/opencode", mode = "symlink" }
 "~/.config/starship.toml" = { source = "~/projects/.dotfiles/config/starship.toml", mode = "symlink" }
 "~/.config/nvim" = { source = "~/projects/.dotfiles/config/nvim", mode = "symlink" }
@@ -239,3 +239,11 @@ run = "bash ~/projects/.dotfiles/scripts/open_apps.sh"
 [tasks.upgrade-and-open-apps]
 description = "Upgrade everything and open initial applications"
 run = "bash ~/projects/.dotfiles/bootstrap.sh && bash ~/projects/.dotfiles/scripts/open_apps.sh"
+
+[tasks."vscode:install"]
+description = "Install VSCode extensions from the list"
+run = "bash ~/projects/.dotfiles/scripts/vscode_extensions_install.sh"
+
+[tasks."vscode:update"]
+description = "Update VSCode extensions"
+run = "code --update-extensions -v"

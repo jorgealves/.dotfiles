@@ -22,19 +22,20 @@ if ! command -v mise &>/dev/null; then
   brew install mise
 fi
 
-log_info "Here's the overall plan for mise bootstrap 📝 ..."
-mise bootstrap plan
+log_info "homebrew update and upgrade... 🍺"
+brew update
+
 log_info "Refreshing mise bootstrap plan... 🔄"
-mise bootstrap --update --force-dotfiles --prompt-secrets
+mise bootstrap --force-dotfiles --prompt-secrets
+
 log_info "Upgrading mise bootstrap packages... 📦"
 mise bootstrap packages upgrade -y
-log_info "Mise bootstrap completed. 👍"
-log_info "Update runtime tools... 🔧"
 mise upgrade
 
 log_info "Cleaning up unused packages... 🧹"
 mise prune
 mise bootstrap packages prune
+mise bootstrap packages prune -m brew-cask --force
 
 log_info "Updating AI skills... 🤖"
 bash "$ROOT_DIR/scripts/configure_ai.sh" update
